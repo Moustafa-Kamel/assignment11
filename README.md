@@ -4,9 +4,11 @@ A responsive space dashboard built with vanilla JavaScript: NASA's picture of th
 
 **Live demo:** [moustafa-kamel.github.io/assignment11](https://moustafa-kamel.github.io/assignment11/)
 
-<!-- Add a screenshot at docs/screenshot.png, then uncomment:
-![COSMOS](docs/screenshot.png)
--->
+## Screenshots
+
+| Upcoming Launches | Solar System & Planets |
+| :---: | :---: |
+| ![Upcoming Launches](docs/launches.png) | ![Solar System & Planets](docs/planets.png) |
 
 ## Features
 - **Picture of the day:** NASA APOD, with a date picker to load any day. Images and videos are both supported.
