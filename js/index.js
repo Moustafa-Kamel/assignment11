@@ -33,7 +33,6 @@ document.addEventListener('click', function () { // لو ضغط بره السا�
         sidebar.classList.remove('sidebar-open')
     }
 })
-
 // إعداد الحد الأقصى والأدنى للتاريخ
 const todayStr = new Date().toISOString().split('T')[0]; // مثود بتجيب تاريخ النهاردة وتقسم الحروف من الارقام
 if (apodDateInput) {
@@ -57,11 +56,10 @@ const months = [
 // --- 1. APOD SECTION ---
 
 async function fetchApodData(date = '') { // لو دخل تاريخ يظهرلوا لو لا اجيبلوا صورة النهاردة
-    // const datTodat = new Date (data.date);
     try {
         const url = date
-            ? `https://api.nasa.gov/planetary/apod?api_key=MORsnseUJkaBe8nrtRC3delS1n3LJZOobiQ0gKZ0&date=${date}`
-            : `https://api.nasa.gov/planetary/apod?api_key=MORsnseUJkaBe8nrtRC3delS1n3LJZOobiQ0gKZ0`;
+            ? `https://api.nasa.gov/planetary/apod?api_key=DnnwMKRHhm78cRmhWfRRWbqWWgJ7k6NPn66zN8GK&date=${date}`
+            : `https://api.nasa.gov/planetary/apod?api_key=DnnwMKRHhm78cRmhWfRRWbqWWgJ7k6NPn66zN8GK`;
 
         const response = await fetch(url);
 
@@ -88,9 +86,7 @@ function renderFirstUI(data) { // ده لعرض اول سيكشن بتاع ال�
     const viewAnchor = document.getElementById('viewFullResolutionAncor');
 
     if (apodDate) apodDate.textContent = `Astronomy Picture of the Day - ${formattedDate}`;
-    // if (apodImage) apodImage.src = data.url;
     if (apodTitle) apodTitle.textContent = data.title;
-    // if (apodDateDetail) apodDateDetail.textContent = formattedDate;
 
     if (apodDateDetail) apodDateDetail.innerHTML =
         ` <i class="mr-2" data-fa-i2svg=""><svg class="svg-inline--fa fa-calendar" aria-hidden="true"
@@ -116,19 +112,6 @@ function renderFirstUI(data) { // ده لعرض اول سيكشن بتاع ال�
     if (viewAnchor) viewAnchor.href = data.url;
 
     loadApodMedia(data)
-    // if (apodImage && data.url) {
-    //     // إخفاء الصورة السابقة وإظهار الـ Spinner
-    //     if (apodLoading) apodLoading.classList.remove('hidden');
-    //     apodImage.classList.add('opacity-0');
-
-    //     // أول ما الصورة تخلص تحميل من ناسا يقفل الـ Spinner ويظهر الصورة
-    //     apodImage.onload = function () {
-    //         if (apodLoading) apodLoading.classList.add('hidden');
-    //         apodImage.classList.remove('opacity-0');
-    //     };
-
-    //     apodImage.src = data.url;
-    // }
 }
 function loadApodMedia(data) {
     const apodImage = document.getElementById('apod-image');
@@ -539,25 +522,16 @@ function displayPlanetDetails(planet) {
     document.getElementById('planet-detail-name').textContent = planet.englishName;
     document.getElementById('planet-detail-description').textContent = planet.description;
     document.getElementById('planet-distance').textContent = (planet.semimajorAxis / 1_000_000).toFixed(1) + 'M km';
-    // document.getElementById('planet-radius').textContent = planet.meanRadius ? `${planet.meanRadius} km` : 'N/A';
     document.getElementById('planet-mass').textContent = `${planet.mass.massValue} x 10^${planet.mass.massExponent} kg`;
-    // document.getElementById('planet-density').textContent = planet.density ? `${planet.density} g/cm³` : 'N/A';
-    // document.getElementById('planet-orbital-period').textContent = planet.sideralOrbit + " days";
-    // document.getElementById('planet-rotation').textContent = planet.sideralRotation + " hours";
     document.getElementById('planet-moons').textContent = planet.moons ? planet.moons.length : 0;
-    // document.getElementById('planet-gravity').textContent = planet.gravity + " m/s²";
-
-
     document.getElementById('planet-discoverer').textContent = planet.discoveredBy || 'Known since antiquity';
     document.getElementById('planet-discovery-date').textContent = planet.discoveryDate || 'Ancient times';
     document.getElementById('planet-body-type').textContent = planet.bodyType;
     document.getElementById('planet-volume').textContent = planet.vol?.volValue ? `${planet.vol.volValue} x 10^${planet.vol.volExponent} km³` : 'N/A';
-
     document.getElementById('massSpan').textContent = `Mass: ${planet.mass.massValue} x 10^${planet.mass.massExponent} kg`;
     document.getElementById('gravitySpan').textContent = 'Surface gravity: ' + planet.gravity + " m/s²";
     document.getElementById('densitySpan').textContent = 'Density: ' + planet.density + ' g/cm³';
     document.getElementById('axialTiltSpan').textContent = 'Axial tilt: ' + planet.axialTilt + "°";
-
     document.getElementById('planet-perihelion').textContent = (planet.perihelion / 1_000_000).toFixed(1) + 'M km';
     document.getElementById('planet-aphelion').textContent = (planet.aphelion / 1_000_000).toFixed(1) + 'M km';
     document.getElementById('planet-eccentricity').textContent = planet.eccentricity;
