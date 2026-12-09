@@ -2,7 +2,7 @@
 
 A responsive space dashboard built with vanilla JavaScript: NASA's picture of the day, upcoming rocket launches, and the planets of the solar system.
 
-**Live demo:** [moustafa-kamel.github.io/assignment11](https://moustafa-kamel.github.io/assignment11/)
+**Live demo:** [moustafa-kamel.github.io/assignment11](https://moustafa-kamel.github.io/COSMOS/)
 
 ## Screenshots
 
